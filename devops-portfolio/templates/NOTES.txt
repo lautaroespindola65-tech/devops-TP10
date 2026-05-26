@@ -1,0 +1,11 @@
+╔════════════════════════════════════════╗
+║   DevOps Portfolio — Instalado OK      ║
+╚════════════════════════════════════════╝
+
+Release:     {{ .Release.Name }}
+Namespace:   {{ .Values.global.namespace }}
+Entorno:     {{ .Values.global.environment }}
+
+Para acceder via Ingress:
+  echo "$(kubectl get nodes -o jsonpath='{.items[0].status.addresses[0].address}') {{ .Values.ingress.host }}" | tee -a /etc/hosts
+  curl http://{{ .Values.ingress.host }}/health
